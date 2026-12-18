@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthCare | Records Management</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f7fb;color:#203047}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#102d46;color:white;padding:25px 16px;flex-shrink:0}
+.brand{font-size:21px;font-weight:bold;margin-bottom:35px}
+.brand span{color:#42d6c4}
+.nav{display:block;width:100%;text-align:left;padding:14px;margin:5px 0;border:0;border-radius:9px;background:transparent;color:#c6d8e6;font-size:14px;cursor:pointer}
+.nav.active,.nav:hover{background:#244965;color:white}
+.main{flex:1;min-width:0;padding:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px;flex-wrap:wrap}
+.top h1{font-size:25px}
+.top p{color:#8090a1;font-size:13px;margin-top:6px}
+.user{background:white;padding:11px 16px;border-radius:12px;font-size:13px}
+.page{display:none}.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:25px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 14px #183b5510}
+.card small{color:#7c8b9c}
+.card h2{font-size:28px;margin-top:12px;color:#153d5c}
+.card .symbol{font-size:23px}
+.panel{background:white;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 14px #183b550b}
+.panel h3{margin-bottom:17px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select,textarea{padding:12px;border:1px solid #d9e2eb;border-radius:8px;font-size:14px;width:100%;background:white}
+.toolbar input{max-width:330px}
+button.primary{background:#087f8c;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer}
+button.primary:hover{background:#066773}
+button.delete{background:#fff0ef;color:#b72c2c;border:0;padding:8px;border-radius:6px;cursor:pointer}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #edf1f5;font-size:13px}
+th{color:#718196;background:#f8fafc}
+.tablewrap{overflow-x:auto}
+form .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form label{display:block;font-size:13px;color:#526477;margin-bottom:7px}
+.formfield{margin-bottom:14px}
+.full{grid-column:1/-1}
+.badge{background:#e5f7f2;color:#13836c;padding:5px 9px;border-radius:20px;font-size:11px}
+.muted{color:#8190a0;font-size:13px}
+.empty{text-align:center;padding:25px;color:#8593a3}
+.bar{height:9px;background:#e8eff5;border-radius:20px;margin:10px 0 18px;overflow:hidden}
+.bar span{display:block;height:100%;background:#12a99b;border-radius:20px}
+.notice{background:#fff8e8;border:1px solid #f1dfae;color:#805a14;padding:13px;border-radius:9px;font-size:12px;line-height:1.5;margin-bottom:18px}
+footer{text-align:center;color:#98a5b2;font-size:12px;padding:20px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:190px}}
+@media(max-width:600px){.app{display:block}.sidebar{width:100%;padding:15px}.brand{margin-bottom:12px}.nav{display:inline-block;width:auto;padding:10px;margin:3px;font-size:12px}.main{padding:17px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px}.card h2{font-size:23px}form .fields{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">✚ Health<span>Care</span></div>
+ <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+ <button class="nav" data-page="patients">♙ Patient Records</button>
+ <button class="nav" data-page="register">＋ Add Patient</button>
+ <button class="nav" data-page="appointments">▣ Appointments</button>
+ <button class="nav" data-page="reports">▤ Health Reports</button>
+ <p style="font-size:11px;color:#8da8bd;margin:35px 10px 8px">COLLEGE PROJECT DEMO</p>
+</aside>
+
+<main class="main">
+<header class="top">
+ <div><h1 id="heading">Dashboard</h1><p>Health Records Management System</p></div>
+ <div class="user">👨‍⚕️ Admin Panel</div>
+</header>
+
+<div class="notice">
+ <b>Demo application:</b> This is a student project. Use fictional sample information only. Do not enter real patient health information. Data is stored only in this browser and is not a secure medical database.
+</div>
+
+<section class="page active" id="dashboard">
+ <div class="cards">
+  <div class="card"><span class="symbol">♙</span><br><small>Total Patients</small><h2 id="totalPatients">0</h2></div>
+  <div class="card"><span class="symbol">▣</span><br><small>Appointments</small><h2 id="totalAppointments">0</h2></div>
+  <div class="card"><span class="symbol">▤</span><br><small>Medical Records</small><h2 id="totalRecords">0</h2></div>
+  <div class="card"><span class="symbol">✓</span><br><small>System Status</small><h2 style="font-size:20px;color:#159b79">Active</h2></div>
+ </div>
+ <div class="panel">
+  <h3>Welcome to HealthCare Dashboard 👋</h3>
+  <p class="muted">Manage demo patient records, registrations and appointments from one place.</p>
+  <br>
+  <button class="primary" onclick="showPage('register')">+ Register Patient</button>
+  <button class="primary" onclick="showPage('patients')">View Patients</button>
+ </div>
+ <div class="panel">
+  <h3>Quick Overview</h3>
+  <p class="muted">Patient registrations</p>
+  <div class="bar"><span id="patientBar" style="width:0%"></span></div>
+  <p class="muted">Appointment bookings</p>
+  <div class="bar"><span id="appointmentBar" style="width:0%"></span></div>
+  <p class="muted">Statistics update when you add demo entries.</p>
+ </div>
+</section>
+
+<section class="page" id="patients">
+ <div class="panel">
+  <h3>Patient Records</h3>
+  <div class="toolbar">
+   <input id="search" placeholder="Search by patient name or ID..." oninput="renderPatients()">
+   <button class="primary" onclick="showPage('register')">+ Add Patient</button>
+  </div>
+  <div class="tablewrap">
+   <table><thead><tr><th>Patient ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Blood Group</th><th>Action</th></tr></thead>
+   <tbody id="patientRows"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="register">
+ <div class="panel">
+  <h3>Patient Registration</h3>
+  <p class="muted">Add a fictional patient for demonstration.</p><br>
+  <form id="patientForm">
+   <div class="fields">
+    <div class="formfield"><label>Patient Name *</label><input id="pname" required placeholder="Demo Patient"></div>
+    <div class="formfield"><label>Age *</label><input id="age" type="number" min="1" max="120" required placeholder="25"></div>
+    <div class="formfield"><label>Gender</label><select id="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+    <div class="formfield"><label>Blood Group</label><select id="blood"><option>Not specified</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+    <div class="formfield full"><label>Demo Medical Note (no real health data)</label><textarea id="note" rows="3" placeholder="Example: Sample check-up entry"></textarea></div>
+   </div>
+   <button class="primary" type="submit">Save Patient</button>
+  </form>
+ </div>
+</section>
+
+<section class="page" id="appointments">
+ <div class="panel">
+  <h3>Appointment Management</h3>
+  <form id="appointmentForm">
+   <div class="fields">
+    <div class="formfield"><label>Demo Patient Name</label><input id="apname" required placeholder="Demo Patient"></div>
+    <div class="formfield"><label>Appointment Date</label><input id="apdate" type="date" required></div>
+    <div class="formfield"><label>Department</label><select id="department"><option>General Check-up</option><option>Cardiology</option><option>Dental</option><option>Orthopedics</option><option>Eye Care</option></select></div>
+    <div class="formfield"><label>Time</label><input id="aptime" type="time" required></div>
+   </div><br>
+   <button class="primary">Book Demo Appointment</button>
+  </form>
+ </div>
+ <div class="panel">
+  <h3>Appointment List</h3>
+  <div class="tablewrap"><table><thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Department</th></tr></thead><tbody id="appointmentRows"></tbody></table></div>
+ </div>
+</section>
+
+<section class="page" id="reports">
+ <div class="panel">
+  <h3>Health Reports & Statistics</h3>
+  <p class="muted">Live summary of fictional records entered in this browser.</p><br>
+  <div class="cards">
+   <div class="card"><small>Registered Patients</small><h2 id="reportPatients">0</h2></div>
+   <div class="card"><small>Booked Appointments</small><h2 id="reportAppointments">0</h2></div>
+  </div>
+  <h3>Patient Registration Progress</h3>
+  <div class="bar"><span id="reportBar" style="width:0%"></span></div>
+  <p class="muted">This is a demonstration dashboard, not a clinical reporting tool.</p>
+ </div>
+</section>
+
+<footer>HealthCare Records Management | Academic Project Demo</footer>
+</main>
+</div>
+
+<script>
+let patients = JSON.parse(localStorage.getItem("demoPatients") || "[]");
+let appointments = JSON.parse(localStorage.getItem("demoAppointments") || "[]");
+
+function saveData(){
+ localStorage.setItem("demoPatients",JSON.stringify(patients));
+ localStorage.setItem("demoAppointments",JSON.stringify(appointments));
+ updateDashboard();
+}
+
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(name).classList.add("active");
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const titles={dashboard:"Dashboard",patients:"Patient Records",register:"Patient Registration",appointments:"Appointments",reports:"Health Reports"};
+ document.getElementById("heading").textContent=titles[name];
+ if(name==="patients")renderPatients();
+ if(name==="appointments")renderAppointments();
+ updateDashboard();
+}
+
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+document.getElementById("patientForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const patient={
+  id:"PAT-"+String(Date.now()).slice(-6),
+  name:document.getElementById("pname").value.trim(),
+  age:document.getElementById("age").value,
+  gender:document.getElementById("gender").value,
+  blood:document.getElementById("blood").value,
+  note:document.getElementById("note").value.trim()
+ };
+ patients.push(patient);
+ saveData();
+ this.reset();
+ alert("Demo patient registered successfully!");
+ showPage("patients");
+});
+
+function renderPatients(){
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ const rows=patients.filter(p=>p.name.toLowerCase().includes(q)||p.id.toLowerCase().includes(q));
+ document.getElementById("patientRows").innerHTML=rows.length?rows.map(p=>`
+ <tr><td>${escapeHTML(p.id)}</td><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.age)}</td><td>${escapeHTML(p.gender)}</td><td>${escapeHTML(p.blood)}</td>
+ <td><button class="delete" onclick="deletePatient('${p.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No demo patient records found.</td></tr>`;
+}
+
+function deletePatient(id){
+ if(confirm("Delete this demo record?")){
+  patients=patients.filter(p=>p.id!==id);
+  saveData();renderPatients();
+ }
+}
+
+document.getElementById("appointmentForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ appointments.push({
+  name:document.getElementById("apname").value.trim(),
+  date:document.getElementById("apdate").value,
+  time:document.getElementById("aptime").value,
+  department:document.getElementById("department").value
+ });
+ saveData();this.reset();
+ alert("Demo appointment booked!");
+ renderAppointments();
+});
+
+function renderAppointments(){
+ document.getElementById("appointmentRows").innerHTML=appointments.length?appointments.map(a=>`
+ <tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(a.date)}</td><td>${escapeHTML(a.time)}</td><td>${escapeHTML(a.department)}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">No appointments yet.</td></tr>`;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function updateDashboard(){
+ const p=patients.length,a=appointments.length;
+ document.getElementById("totalPatients").textContent=p;
+ document.getElementById("totalAppointments").textContent=a;
+ document.getElementById("totalRecords").textContent=p;
+ document.getElementById("reportPatients").textContent=p;
+ document.getElementById("reportAppointments").textContent=a;
+ document.getElementById("patientBar").style.width=Math.min(p*10,100)+"%";
+ document.getElementById("appointmentBar").style.width=Math.min(a*10,100)+"%";
+ document.getElementById("reportBar").style.width=Math.min(p*10,100)+"%";
+}
+
+updateDashboard();
+renderPatients();
+</script>
+</body>
+</html>
